@@ -1,0 +1,61 @@
+# NHL Season Predictions
+
+Machine Learning, FEUP. Group G51.
+
+Predicting, on the day before the first game of an NHL season:
+- **(a)** the final regular-season ranking of the teams (conference rank);
+- **(b)** which teams will replace their head coach during the season;
+- **(c)** to be announced.
+
+The project follows CRISP-DM, one notebook per phase:
+
+| Notebook | Content |
+|---|---|
+| `01_eda.ipynb` | Business understanding and data understanding (exploratory analysis, data quality) |
+| `02_data_prep.ipynb` | Data preparation: integration (pandas and SQLite), targets, features, leakage test, redundancy, outliers, missing values |
+| `03_task_a_modeling.ipynb` | Task (a): algorithms, tuning, walk-forward evaluation, results |
+| `04_task_b_modeling.ipynb` | Task (b): preparation inside the folds, algorithms, tuning, results, interpretation |
+
+The data (22 csv files) is in `hockey_development_data/hockey_development_data/`. The case description and the assignment are in `instructions/`.
+
+## Setup
+
+Python 3.13 (tested with 3.13.13).
+
+```
+python -m venv .venv
+.venv\Scripts\activate          (Windows)   |   source .venv/bin/activate   (Linux/macOS)
+pip install -r requirements.txt
+python run_all.py
+```
+
+- If `python` is not Python 3.13, name the version explicitly: `py -3.13 -m venv .venv` (Windows) or `python3.13 -m venv .venv` (Linux/macOS).
+- If PowerShell refuses to run the activation script, skip activating and call the environment's Python directly: `.venv\Scripts\python -m pip install -r requirements.txt`, then `.venv\Scripts\python run_all.py`.
+
+## Running the notebooks
+
+`run_all.py` executes the notebooks in order (01, 02, 03, 04) and saves their outputs (tables and figures) in the notebooks themselves, replacing the old ones. Figures are rendered at 200 dpi. It stops at the first notebook with an error, after saving it.
+
+```
+python run_all.py          # all four notebooks
+python run_all.py 02 04    # only some of them, by the start of their name
+```
+
+Approximate run times on a 12-core machine (about 27 minutes in all):
+
+| Notebook | Time |
+|---|---|
+| 01 | 2 min |
+| 02 | 20 s |
+| 03 | 13 min |
+| 04 | 12 min |
+
+If a notebook fails, the script prints the error and the path of a log with the kernel's own messages. That log also collects harmless KeyError tracebacks that joblib's worker cleanup prints on Windows while 03 and 04 run.
+
+The notebooks can also be run interactively (Jupyter or VS Code, with the `.venv` kernel). Run them from the repository root, because the data paths are relative to it.
+
+## Notes
+
+- 03 and 04 execute the code cells of 02 and take its feature table, so the features are never copied between notebooks and nothing is saved from one notebook to the next.
+- Every random step (models, resampling, bootstrap) has a fixed seed, so a run reproduces the saved results.
+- In 04, `QUICK = True` (section 0) runs 3 test seasons and the first value of every grid, in seconds, to check that the code runs.
