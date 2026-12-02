@@ -15,8 +15,20 @@ The project follows CRISP-DM, one notebook per phase:
 | `02_data_prep.ipynb` | Data preparation: integration (pandas and SQLite), targets, features, leakage test, redundancy, outliers, missing values |
 | `03_task_a_modeling.ipynb` | Task (a): algorithms, tuning, walk-forward evaluation, results |
 | `04_task_b_modeling.ipynb` | Task (b): preparation inside the folds, algorithms, tuning, results, interpretation |
+| `05_evaluation_deployment.ipynb` | Evaluation (results against the business success criteria, review of the process, next steps) and deployment (plan, monitoring). Text only, with the map of the project in CRISP-DM |
 
 The data (22 csv files) is in `hockey_development_data/hockey_development_data/`. The case description and the assignment are in `instructions/`.
+
+## Tools
+
+| Use | Tools |
+|---|---|
+| Analysis and modelling | Python 3.13; pandas and NumPy; SciPy (statistical tests); statsmodels (logistic regression with clustered errors, confidence intervals); scikit-learn (models, pipelines, grid search, imputation, feature selection); imbalanced-learn (SMOTE-NC and resampling inside the pipelines); joblib (parallel walk-forward, caching) |
+| Database | SQLite, through Python's `sqlite3`: matching entities, consistency checks, the previous season and both targets in SQL (02, sections 3.4 and 4.3) |
+| Visualisation | matplotlib, seaborn |
+| Notebooks and reproducibility | Jupyter and VS Code; nbclient, nbformat and ipykernel (`run_all.py`); a virtual environment with pinned versions (`requirements.txt`) |
+| Collaboration | Git and GitHub (a branch per member, merged into `main`); WhatsApp and Discord for communication |
+| Methodology | CRISP-DM 1.0 |
 
 ## Setup
 
@@ -34,7 +46,7 @@ python run_all.py
 
 ## Running the notebooks
 
-`run_all.py` executes the notebooks in order (01, 02, 03, 04) and saves their outputs (tables and figures) in the notebooks themselves, replacing the old ones. Figures are rendered at 200 dpi. It stops at the first notebook with an error, after saving it.
+`run_all.py` executes the notebooks in order (01, 02, 03, 04) and saves their outputs (tables and figures) in the notebooks themselves, replacing the old ones. Figures are rendered at 200 dpi. It stops at the first notebook with an error, after saving it. 05 has no code, so there is nothing to run.
 
 ```
 python run_all.py          # all four notebooks
