@@ -13,7 +13,7 @@ The project follows CRISP-DM, one notebook per phase:
 |---|---|
 | `01_eda.ipynb` | Business understanding and data understanding (exploratory analysis, data quality) |
 | `02_data_prep.ipynb` | Data preparation: integration (pandas and SQLite), targets, features, leakage test, redundancy, outliers, missing values |
-| `03_task_a_modeling.ipynb` | Task (a): algorithms, tuning, walk-forward evaluation, results |
+| `03_task_a_modeling.ipynb` | Task (a): algorithms, tuning, walk-forward evaluation, feature selection, model improvement with a hold-out check, feature importance and white-box models, results |
 | `04_task_b_modeling.ipynb` | Task (b): preparation inside the folds, algorithms, tuning, results, interpretation |
 | `05_evaluation_deployment.ipynb` | Evaluation (results against the business success criteria, review of the process, next steps) and deployment (plan, monitoring). Text only, with the map of the project in CRISP-DM |
 
@@ -53,13 +53,13 @@ python run_all.py          # all four notebooks
 python run_all.py 02 04    # only some of them, by the start of their name
 ```
 
-Approximate run times on a 12-core machine (about 27 minutes in all):
+Approximate run times on a 12-core machine (about 28 minutes in all):
 
 | Notebook | Time |
 |---|---|
 | 01 | 2 min |
 | 02 | 20 s |
-| 03 | 13 min |
+| 03 | 14 min |
 | 04 | 12 min |
 
 If a notebook fails, the script prints the error and the path of a log with the kernel's own messages. That log also collects harmless KeyError tracebacks that joblib's worker cleanup prints on Windows while 03 and 04 run.
