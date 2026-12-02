@@ -15,6 +15,7 @@ The project follows CRISP-DM, one notebook per phase:
 | `02_data_prep.ipynb` | Data preparation: integration (pandas and SQLite), targets, features, leakage test, redundancy, outliers, missing values |
 | `03_task_a_modeling.ipynb` | Task (a): algorithms, tuning, walk-forward evaluation, results |
 | `04_task_b_modeling.ipynb` | Task (b): preparation inside the folds, algorithms, tuning, results, interpretation |
+| `05_task_c_modeling.ipynb` | Task (c): penalty minutes of each player; preparation inside the folds, algorithms, tuning, results, interpretation |
 
 The data (22 csv files) is in `hockey_development_data/hockey_development_data/`. The case description and the assignment are in `instructions/`.
 
@@ -34,14 +35,14 @@ python run_all.py
 
 ## Running the notebooks
 
-`run_all.py` executes the notebooks in order (01, 02, 03, 04) and saves their outputs (tables and figures) in the notebooks themselves, replacing the old ones. Figures are rendered at 200 dpi. It stops at the first notebook with an error, after saving it.
+`run_all.py` executes the notebooks in order (01, 02, 03, 04, 05) and saves their outputs (tables and figures) in the notebooks themselves, replacing the old ones. Figures are rendered at 200 dpi. It stops at the first notebook with an error, after saving it.
 
 ```
 python run_all.py          # all four notebooks
 python run_all.py 02 04    # only some of them, by the start of their name
 ```
 
-Approximate run times on a 12-core machine (about 27 minutes in all):
+Approximate run times on a 12-core machine (about 35 minutes in all):
 
 | Notebook | Time |
 |---|---|
@@ -49,13 +50,14 @@ Approximate run times on a 12-core machine (about 27 minutes in all):
 | 02 | 20 s |
 | 03 | 13 min |
 | 04 | 12 min |
+| 05 | 8 min |
 
-If a notebook fails, the script prints the error and the path of a log with the kernel's own messages. That log also collects harmless KeyError tracebacks that joblib's worker cleanup prints on Windows while 03 and 04 run.
+If a notebook fails, the script prints the error and the path of a log with the kernel's own messages. That log also collects harmless KeyError tracebacks that joblib's worker cleanup prints on Windows while 03, 04 and 05 run.
 
 The notebooks can also be run interactively (Jupyter or VS Code, with the `.venv` kernel). Run them from the repository root, because the data paths are relative to it.
 
 ## Notes
 
-- 03 and 04 execute the code cells of 02 and take its feature table, so the features are never copied between notebooks and nothing is saved from one notebook to the next.
+- 03, 04 and 05 execute the code cells of 02 and take its feature table, so the features are never copied between notebooks and nothing is saved from one notebook to the next.
 - Every random step (models, resampling, bootstrap) has a fixed seed, so a run reproduces the saved results.
-- In 04, `QUICK = True` (section 0) runs 3 test seasons and the first value of every grid, in seconds, to check that the code runs.
+- In 04 and 05, `QUICK = True` (section 0) runs 3 test seasons and the first value of every grid, in seconds, to check that the code runs.
