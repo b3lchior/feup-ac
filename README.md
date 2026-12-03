@@ -14,7 +14,7 @@ The project follows CRISP-DM, one notebook per phase:
 | `01_eda.ipynb` | Business understanding and data understanding (exploratory analysis, data quality) |
 | `02_data_prep.ipynb` | Data preparation: integration (pandas and SQLite), targets, features, leakage test, redundancy, outliers, missing values |
 | `03_task_a_modeling.ipynb` | Task (a): algorithms, tuning, walk-forward evaluation, feature selection, model improvement with a hold-out check, feature importance and white-box models, results |
-| `04_task_b_modeling.ipynb` | Task (b): preparation inside the folds, algorithms, tuning, results, interpretation |
+| `04_task_b_modeling.ipynb` | Task (b): baselines that need no model, preparation inside the folds, algorithms, tuning, choices on the development seasons checked on hold-out seasons, interpretation |
 | `05_evaluation_deployment.ipynb` | Evaluation (results against the business success criteria, review of the process, next steps) and deployment (plan, monitoring). Text only, with the map of the project in CRISP-DM |
 
 The data (22 csv files) is in `hockey_development_data/hockey_development_data/`. The case description and the assignment are in `instructions/`.
@@ -24,7 +24,7 @@ The data (22 csv files) is in `hockey_development_data/hockey_development_data/`
 | Use | Tools |
 |---|---|
 | Analysis and modelling | Python 3.13; pandas and NumPy; SciPy (statistical tests); statsmodels (logistic regression with clustered errors, confidence intervals); scikit-learn (models, pipelines, grid search, imputation, feature selection); imbalanced-learn (SMOTE-NC and resampling inside the pipelines); joblib (parallel walk-forward, caching) |
-| Database | SQLite, through Python's `sqlite3`: matching entities, consistency checks, the previous season and both targets in SQL (02, sections 3.4 and 4.3) |
+| Database | SQLite, through Python's `sqlite3`: matching entities, consistency checks, the previous season, both targets and the career of the starting coach in SQL, with window functions (02, sections 3.4, 4.3 and 5.4) |
 | Visualisation | matplotlib, seaborn |
 | Notebooks and reproducibility | Jupyter and VS Code; nbclient, nbformat and ipykernel (`run_all.py`); a virtual environment with pinned versions (`requirements.txt`) |
 | Collaboration | Git and GitHub (a branch per member, merged into `main`); WhatsApp and Discord for communication |
@@ -32,7 +32,7 @@ The data (22 csv files) is in `hockey_development_data/hockey_development_data/`
 
 ## Setup
 
-Python 3.13 (tested with 3.13.13).
+Python 3.13 (tested with 3.13.13 and 3.13.18; the saved outputs come from 3.13.18).
 
 ```
 python -m venv .venv
@@ -53,14 +53,14 @@ python run_all.py          # all four notebooks
 python run_all.py 02 04    # only some of them, by the start of their name
 ```
 
-Approximate run times on a 12-core machine (about 28 minutes in all):
+Approximate run times on a 12-core machine (about 31 minutes in all):
 
 | Notebook | Time |
 |---|---|
 | 01 | 2 min |
 | 02 | 20 s |
 | 03 | 14 min |
-| 04 | 12 min |
+| 04 | 15 min |
 
 If a notebook fails, the script prints the error and the path of a log with the kernel's own messages. That log also collects harmless KeyError tracebacks that joblib's worker cleanup prints on Windows while 03 and 04 run.
 
