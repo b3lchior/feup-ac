@@ -1,12 +1,12 @@
 """Execute the project's notebooks in order and save their outputs in place.
 
-    python run_all.py            # 01 -> 02 -> 03 -> 04
+    python run_all.py            # 01 -> 02 -> 03 -> 04 -> 05
     python run_all.py 02 04      # only the notebooks whose name starts with these prefixes
 
 Every notebook runs from the repository root (the data paths are relative to it), in a fresh
 kernel of the Python that runs this script. Figures are rendered at 200 dpi, the resolution
 of the saved outputs. A notebook is saved even if one of its cells fails; the run then stops,
-because 03 and 04 execute the code of 02.
+because 03, 04 and 05 execute the code of 02.
 """
 import os
 import re
@@ -18,7 +18,7 @@ import warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-NOTEBOOKS = ["01_eda.ipynb", "02_data_prep.ipynb", "03_task_a_modeling.ipynb", "04_task_b_modeling.ipynb"]
+NOTEBOOKS = ["01_eda.ipynb", "02_data_prep.ipynb", "03_task_a_modeling.ipynb", "04_task_b_modeling.ipynb", "05_task_c_modeling.ipynb"]
 FIGURE_DPI = 200
 
 # The kernel reads this matplotlibrc when it starts, so every figure is drawn at FIGURE_DPI.
@@ -34,7 +34,7 @@ warnings.filterwarnings("ignore", message="Proactor event loop does not implemen
 
 
 # The kernel's own console messages go to a log file instead of the terminal: on Windows, joblib's
-# worker cleanup prints harmless KeyError tracebacks there while 03 and 04 run.
+# worker cleanup prints harmless KeyError tracebacks there while 03, 04 and 05 run.
 KERNEL_LOG = Path(RC_DIR, "kernel.log")
 
 
