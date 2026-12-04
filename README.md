@@ -54,7 +54,7 @@ python run_all.py          # all the notebooks with code (01 to 05)
 python run_all.py 02 04    # only some of them, by the start of their name
 ```
 
-Approximate run times on a 12-core machine (about 45 minutes in all):
+Approximate run times on a 12-core machine (about 48 minutes in all):
 
 | Notebook | Time |
 |---|---|
@@ -62,7 +62,7 @@ Approximate run times on a 12-core machine (about 45 minutes in all):
 | 02 | 20 s |
 | 03 | 14 min |
 | 04 | 15 min |
-| 05 | 14 min |
+| 05 | 17 min |
 
 If a notebook fails, the script prints the error and the path of a log with the kernel's own messages. That log also collects harmless KeyError tracebacks that joblib's worker cleanup prints on Windows while 03, 04 and 05 run.
 
