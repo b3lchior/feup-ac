@@ -21,8 +21,19 @@ The project follows CRISP-DM. The notebooks are numbered by phase, and the two l
 | `4_task_b_modeling.ipynb` | Task (b): baselines that need no model, preparation inside the folds, algorithms, tuning, the choice of the model inside the walk-forward, choices on the development seasons checked on hold-out seasons, interpretation |
 | `5_task_c_modeling.ipynb` | Task (c): preparation inside the folds, algorithms, tuning, choices on the development seasons, model improvement checked on hold-out seasons, quantile models, interpretation |
 | `6.1_evaluation_deployment.ipynb` | Evaluation (results against the business success criteria, review of the process, next steps) and deployment (plan, monitoring). Text only, with the map of the project in CRISP-DM |
+| `6.2_test_season_predictions.ipynb` | Deployment on the test season, 2010: its rows built from the test data with the functions of 2.1–2.3, the final models of 3, 4 and 5 trained on 1974–2009, and the predictions of the three tasks (for task (c), the players who start 2010 with Philadelphia) |
 
-The data (22 csv files) is in `hockey_development_data/hockey_development_data/`. The case description and the assignment are in `instructions/`.
+The development data (22 csv files, 1909–2009) is in `hockey_development_data/hockey_development_data/`. The test season, 2010, is in `hockey_test_season/hockey_test_season/`: 5 csv files with only what is known the day before its first game, and no results or target columns:
+
+| File | Columns | Content |
+|---|---|---|
+| `Teams.csv` | year, lgID, tmID, franchID, confID, divID, name | The 30 teams, with their conference and division |
+| `Coaches.csv` | coachID, year, tmID, lgID | The starting coach of each team |
+| `Scoring.csv` | playerID, year, tmID, lgID, pos | Every player, once, with the team he starts the season with |
+| `Goalies.csv` | playerID, year, tmID, lgID | Every goalie, once, with the team he starts the season with |
+| `Master.csv` | all the columns | Only the people new in 2010 (149 players and 1 coach); the others are in the development `Master.csv` |
+
+The case description and the assignment are in `instructions/`.
 
 ## Tools
 
@@ -51,10 +62,10 @@ python run_all.py
 
 ## Running the notebooks
 
-`run_all.py` executes the notebooks in order (1.1, 1.2, 1.3, 2.1, 2.2, 2.3, 3, 4, 5) and saves their outputs (tables and figures) in the notebooks themselves, replacing the old ones. Figures are rendered at 200 dpi. It stops at the first notebook with an error, after saving it. 6.1 has no code, so there is nothing to run.
+`run_all.py` executes the notebooks in order (1.1, 1.2, 1.3, 2.1, 2.2, 2.3, 3, 4, 5, 6.2) and saves their outputs (tables and figures) in the notebooks themselves, replacing the old ones. Figures are rendered at 200 dpi. It stops at the first notebook with an error, after saving it. 6.1 has no code, so there is nothing to run.
 
 ```
-python run_all.py          # all the notebooks with code (1.1 to 5)
+python run_all.py          # all the notebooks with code (1.1 to 5, then 6.2)
 python run_all.py 2 4      # only some of them, by the start of their name (here 2.1, 2.2, 2.3 and 4)
 python run_all.py 1.3      # a single one of the split notebooks
 ```
