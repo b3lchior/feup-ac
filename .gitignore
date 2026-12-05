@@ -2,3 +2,4 @@
 .venv/
 .vscode/
 __MACOSX/
+__pycache__/

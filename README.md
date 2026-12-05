@@ -7,16 +7,20 @@ Predicting, on the day before the first game of an NHL season:
 - **(b)** which teams will replace their head coach during the season;
 - **(c)** penalty minutes (PIM) of each player
 
-The project follows CRISP-DM, one notebook per phase:
+The project follows CRISP-DM. The notebooks are numbered by phase, and the two long phases are split into smaller notebooks: 1.1–1.3 for data understanding and 2.1–2.3 for data preparation. The notebooks of one phase share one numbering of sections, so a reference such as "1.3, section 6.1" names the notebook and its section.
 
 | Notebook | Content |
 |---|---|
-| `01_eda.ipynb` | Business understanding and data understanding (exploratory analysis, data quality) |
-| `02_data_prep.ipynb` | Data preparation: integration (pandas and SQLite), targets, features, leakage test, redundancy, outliers, missing values |
-| `03_task_a_modeling.ipynb` | Task (a): algorithms, tuning, walk-forward evaluation, feature selection, model improvement with a hold-out check, feature importance and white-box models, results |
-| `04_task_b_modeling.ipynb` | Task (b): baselines that need no model, preparation inside the folds, algorithms, tuning, the choice of the model inside the walk-forward, choices on the development seasons checked on hold-out seasons, interpretation |
-| `05_task_c_modeling.ipynb` | Task (c): preparation inside the folds, algorithms, tuning, choices on the development seasons, model improvement checked on hold-out seasons, quantile models, interpretation |
-| `06_evaluation_deployment.ipynb` | Evaluation (results against the business success criteria, review of the process, next steps) and deployment (plan, monitoring). Text only, with the map of the project in CRISP-DM |
+| `1.1_business_and_inventory.ipynb` | Business understanding (goals, success criteria, data mining goals) and the start of data understanding: inventory of the tables, keys and relationships, scope (sections 1–4) |
+| `1.2_data_quality.ipynb` | Data quality on six dimensions: missing data, duplicates, consistency, noise, outliers, timeliness, formats (section 5) |
+| `1.3_targets_and_drivers.ipynb` | The targets of tasks (a), (b) and (c) and what drives them (section 6) |
+| `2.1_integration_and_targets.ipynb` | Data preparation: the actions on data quality, loading and scope, integration (pandas and SQLite), the targets of tasks (a) and (b) (sections 1–4) |
+| `2.2_team_panel.ipynb` | The team panel: features, the leakage test, redundancy, outliers, missing values (sections 5–9) |
+| `2.3_player_seasons.ipynb` | The player-season table of task (c), and what the modelling notebooks take (sections 10–11) |
+| `3_task_a_modeling.ipynb` | Task (a): algorithms, tuning, walk-forward evaluation, feature selection, model improvement with a hold-out check, feature importance and white-box models, results |
+| `4_task_b_modeling.ipynb` | Task (b): baselines that need no model, preparation inside the folds, algorithms, tuning, the choice of the model inside the walk-forward, choices on the development seasons checked on hold-out seasons, interpretation |
+| `5_task_c_modeling.ipynb` | Task (c): preparation inside the folds, algorithms, tuning, choices on the development seasons, model improvement checked on hold-out seasons, quantile models, interpretation |
+| `6.1_evaluation_deployment.ipynb` | Evaluation (results against the business success criteria, review of the process, next steps) and deployment (plan, monitoring). Text only, with the map of the project in CRISP-DM |
 
 The data (22 csv files) is in `hockey_development_data/hockey_development_data/`. The case description and the assignment are in `instructions/`.
 
@@ -25,7 +29,7 @@ The data (22 csv files) is in `hockey_development_data/hockey_development_data/`
 | Use | Tools |
 |---|---|
 | Analysis and modelling | Python 3.13; pandas and NumPy; SciPy (statistical tests); statsmodels (logistic regression with clustered errors, confidence intervals); scikit-learn (models, pipelines, grid search, imputation, feature selection); imbalanced-learn (SMOTE-NC and resampling inside the pipelines); joblib (parallel walk-forward, caching) |
-| Database | SQLite, through Python's `sqlite3`: matching entities, consistency checks, the previous season, the targets of tasks (a) and (b), the career of the starting coach and the player-seasons of task (c) in SQL, with window functions (02, sections 3.4, 4.3, 5.4 and 10.1) |
+| Database | SQLite, through Python's `sqlite3`: matching entities, consistency checks, the previous season, the targets of tasks (a) and (b), the career of the starting coach and the player-seasons of task (c) in SQL, with window functions (2.1, sections 3.4 and 4.3; 2.2, section 5.4; 2.3, section 10.1) |
 | Visualisation | matplotlib, seaborn |
 | Notebooks and reproducibility | Jupyter and VS Code; nbclient, nbformat and ipykernel (`run_all.py`); a virtual environment with pinned versions (`requirements.txt`) |
 | Collaboration | Git and GitHub (a branch per member, merged into `main`); WhatsApp and Discord for communication |
@@ -47,29 +51,30 @@ python run_all.py
 
 ## Running the notebooks
 
-`run_all.py` executes the notebooks in order (01, 02, 03, 04, 05) and saves their outputs (tables and figures) in the notebooks themselves, replacing the old ones. Figures are rendered at 200 dpi. It stops at the first notebook with an error, after saving it. 06 has no code, so there is nothing to run.
+`run_all.py` executes the notebooks in order (1.1, 1.2, 1.3, 2.1, 2.2, 2.3, 3, 4, 5) and saves their outputs (tables and figures) in the notebooks themselves, replacing the old ones. Figures are rendered at 200 dpi. It stops at the first notebook with an error, after saving it. 6.1 has no code, so there is nothing to run.
 
 ```
-python run_all.py          # all the notebooks with code (01 to 05)
-python run_all.py 02 04    # only some of them, by the start of their name
+python run_all.py          # all the notebooks with code (1.1 to 5)
+python run_all.py 2 4      # only some of them, by the start of their name (here 2.1, 2.2, 2.3 and 4)
+python run_all.py 1.3      # a single one of the split notebooks
 ```
 
 Approximate run times on a 12-core machine (about 50 minutes in all):
 
 | Notebook | Time |
 |---|---|
-| 01 | 2 min |
-| 02 | 20 s |
-| 03 | 14 min |
-| 04 | 17 min |
-| 05 | 17 min |
+| 1.1, 1.2, 1.3 | 3 s, 5 s, 15 s |
+| 2.1, 2.2, 2.3 | 3 s, 10 s, 11 s |
+| 3 | 14 min |
+| 4 | 17 min |
+| 5 | 17 min |
 
-If a notebook fails, the script prints the error and the path of a log with the kernel's own messages. That log also collects harmless KeyError tracebacks that joblib's worker cleanup prints on Windows while 03, 04 and 05 run.
+If a notebook fails, the script prints the error and the path of a log with the kernel's own messages. That log also collects harmless KeyError tracebacks that joblib's worker cleanup prints on Windows while 3, 4 and 5 run.
 
-The notebooks can also be run interactively (Jupyter or VS Code, with the `.venv` kernel). Run them from the repository root, because the data paths are relative to it.
+The notebooks can also be run interactively (Jupyter or VS Code, with the `.venv` kernel). Run them from the repository root, because the data paths are relative to it. Any notebook can be opened and run on its own: one that continues an earlier notebook runs that notebook's code first (section 0).
 
 ## Notes
 
-- 03, 04 and 05 execute the code cells of 02 and take its feature table, so the features are never copied between notebooks and nothing is saved from one notebook to the next.
+- A notebook that needs the results of earlier ones runs their code cells first, quietly, with `run_notebooks` from `notebook_chain.py`: 1.2 runs 1.1, 1.3 runs 1.1 and 1.2, 2.2 runs 2.1, 2.3 runs 2.1 and 2.2, and 3, 4 and 5 run 2.1–2.3 and take their tables and feature lists. So the features are never copied between notebooks and nothing is saved from one notebook to the next.
 - Every random step (models, resampling, bootstrap) has a fixed seed, so a run reproduces the saved results.
-- In 04 and 05, `QUICK = True` (section 0) runs 3 test seasons and the first value of every grid, in seconds, to check that the code runs.
+- In 4 and 5, `QUICK = True` (section 0) runs 3 test seasons and the first value of every grid, in seconds, to check that the code runs.
