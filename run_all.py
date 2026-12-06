@@ -1,6 +1,6 @@
 """Execute the project's notebooks in order and save their outputs in place.
 
-    python run_all.py            # 1.1 -> 1.2 -> 1.3 -> 2.1 -> 2.2 -> 2.3 -> 3 -> 4 -> 5 -> 6.2
+    python run_all.py            # 1.1 -> 1.2 -> 1.3 -> 2.1 -> 2.2 -> 2.3 -> 3 -> 4 -> 5 -> 6.1 -> 6.2 -> 6.3 -> 6.4
     python run_all.py 2 4        # only the notebooks whose name starts with these prefixes (2.1-2.3 and 4)
     python run_all.py 1.3        # only one of the split notebooks
 """
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 NOTEBOOKS = ["1.1_business_and_inventory.ipynb", "1.2_data_quality.ipynb", "1.3_targets_and_drivers.ipynb",
              "2.1_integration_and_targets.ipynb", "2.2_team_panel.ipynb", "2.3_player_seasons.ipynb",
              "3_task_a_modeling.ipynb", "4_task_b_modeling.ipynb", "5_task_c_modeling.ipynb",
-             "6.2_test_season_predictions.ipynb"]
+             "6.1_test_season_rows.ipynb", "6.2_test_season_task_a.ipynb", "6.3_test_season_task_b.ipynb", "6.4_test_season_task_c.ipynb"]
 FIGURE_DPI = 200
 
 # The kernel reads this matplotlibrc when it starts, so every figure is drawn at FIGURE_DPI.
@@ -28,12 +28,9 @@ os.environ["MATPLOTLIBRC"] = RC_DIR
 import nbformat                        # noqa: E402  (after MATPLOTLIBRC is set)
 from nbclient import NotebookClient    # noqa: E402
 
-# Harmless on Windows: zmq falls back to a selector thread for the default asyncio event loop.
 warnings.filterwarnings("ignore", message="Proactor event loop does not implement add_reader")
 
 
-# The kernel's own console messages go to a log file instead of the terminal: on Windows, joblib's
-# worker cleanup prints harmless KeyError tracebacks there while 3, 4 and 5 run.
 KERNEL_LOG = Path(RC_DIR, "kernel.log")
 
 

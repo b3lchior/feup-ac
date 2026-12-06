@@ -1,6 +1,9 @@
 import json
 from pathlib import Path
 
+# the data-preparation notebooks: the modelling notebooks and the notebooks of the test season run them first
+DATA_PREP = ["2.1_integration_and_targets.ipynb", "2.2_team_panel.ipynb", "2.3_player_seasons.ipynb"]
+
 
 def run_notebooks(paths, namespace):
     import matplotlib.pyplot as plt
