@@ -65,7 +65,7 @@ def clip_columns(X, n, limit=3.0):
     return X
 
 
-# ---- task (a): the scoring of a ranking (notebook 3, section 3; 6.2)
+# ---- task (a): the scoring of a ranking (notebooks 3 and 6.2)
 
 GROUP = ["year", "confID"]
 
@@ -111,7 +111,7 @@ class RankScorer:
         return season_scores(self.meta.loc[X.index], model_score(estimator, X))["spearman"].mean()
 
 
-# ---- task (c): the gradient boosting (notebook 5, sections 7 and 9; 6.4)
+# ---- task (c): the gradient boosting (notebooks 5 and 6.4)
 
 def boosting(loss="absolute_error", leaves=31, random_state=42, **kw):
     return HistGradientBoostingRegressor(loss=loss, learning_rate=0.05, max_iter=300, max_leaf_nodes=leaves, random_state=random_state, **kw)

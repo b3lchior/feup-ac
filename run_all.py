@@ -14,10 +14,12 @@ import warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-NOTEBOOKS = ["1.1_business_and_inventory.ipynb", "1.2_data_quality.ipynb", "1.3_targets_and_drivers.ipynb",
-             "2.1_integration_and_targets.ipynb", "2.2_team_panel.ipynb", "2.3_player_seasons.ipynb",
-             "3_task_a_modeling.ipynb", "4_task_b_modeling.ipynb", "5_task_c_modeling.ipynb",
-             "6.1_test_season_rows.ipynb", "6.2_test_season_task_a.ipynb", "6.3_test_season_task_b.ipynb", "6.4_test_season_task_c.ipynb"]
+NOTEBOOKS = {   # the folders of notebooks/, one per phase, and their notebooks in the order they run
+    "1_data_understanding": ["1.1_business_and_inventory.ipynb", "1.2_data_quality.ipynb", "1.3_targets_and_drivers.ipynb"],
+    "2_data_preparation": ["2.1_integration_and_targets.ipynb", "2.2_team_panel.ipynb", "2.3_player_seasons.ipynb"],
+    "3-5_modelling": ["3_task_a_modeling.ipynb", "4_task_b_modeling.ipynb", "5_task_c_modeling.ipynb"],
+    "6_deployment": ["6.1_test_season_rows.ipynb", "6.2_test_season_task_a.ipynb", "6.3_test_season_task_b.ipynb", "6.4_test_season_task_c.ipynb"],
+}
 FIGURE_DPI = 200
 
 # The kernel reads this matplotlibrc when it starts, so every figure is drawn at FIGURE_DPI.
@@ -38,7 +40,7 @@ def run(path):
     """Execute one notebook in place. Returns True if every cell ran without an error."""
     nb = nbformat.read(path, as_version=4)
     client = NotebookClient(nb, timeout=None, kernel_name="python3", record_timing=False,
-                            resources={"metadata": {"path": str(ROOT)}})
+                            resources={"metadata": {"path": str(path.parent)}})   # it starts in the notebook's folder, as in Jupyter
     start = time.time()
     ok = True
     try:
@@ -56,12 +58,13 @@ def run(path):
 
 
 def main(prefixes):
-    chosen = [n for n in NOTEBOOKS if not prefixes or any(n.startswith(p) for p in prefixes)]
+    chosen = [ROOT / "notebooks" / folder / name for folder, names in NOTEBOOKS.items() for name in names
+              if not prefixes or any(name.startswith(p) for p in prefixes)]
     if not chosen:
-        sys.exit(f"no notebook starts with {prefixes}; choose from {NOTEBOOKS}")
-    for name in chosen:
-        print(f"-> {name}", flush=True)
-        if not run(ROOT / name):
+        sys.exit(f"no notebook starts with {prefixes}; choose from {[n for names in NOTEBOOKS.values() for n in names]}")
+    for path in chosen:
+        print(f"-> {path.name}", flush=True)
+        if not run(path):
             sys.exit(1)                 # the temporary folder stays, with the kernel log
     shutil.rmtree(RC_DIR, ignore_errors=True)
     print("all notebooks ran without errors")
